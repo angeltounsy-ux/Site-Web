@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAKWA — Videos</title>
+
+  <style>
+    :root{
+      --brand1:#914d67;
+      --brand2:#914d67;
+      --text:#372c3f;
+      --bg:#faf7fc;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    header{
+      background:var(--brand1);
+      padding:16px 24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:white;
+    }
+
+    header a{
+      color:white;
+      text-decoration:none;
+      margin-left:16px;
+      font-weight:bold;
+    }
+
+    h1{
+      text-align:center;
+      margin:30px 0 10px;
+      font-size:28px;
+      color:var(--brand2);
+    }
+
+    .videos{
+      max-width:900px;
+      margin:30px auto;
+      padding:0 20px;
+      display:grid;
+      gap:30px;
+    }
+
+    .video-card{
+      background:white;
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .video-card h3{
+      margin-top:0;
+      color:var(--brand2);
+    }
+
+    video{
+      width:100%;
+      border-radius:10px;
+      display:block;
+      background:black;
+    }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+      background:var(--brand2);
+      color:white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="logo">
+      <strong style="font-size:1.3rem">TAKWA Brand</strong>
+    </div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="vid.html">Videos</a>
+      <a href="panier.html">Panier</a>
+    </nav>
+  </header>
+
+  <h1>Our Videos </h1>
+
+  <div class="videos">
+    <div class="video-card">
+      <h3>Sets — Soft Model</h3>
+      <video controls  width="150" height="450">
+        <source src="images/Screen_Recording_20251202_171945_Instagram.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="video-card">
+      <h3>Robes — Top Quality</h3>
+      <video controls width="150" height="450">
+        <source src="images/Screen_Recording_20251202_180020_Instagram.mp4" type="video/mp4">
+      </video>
+    </div>
+
+  </div>
+<div style="text-align:center; margin:40px 0;">
+    <a href="home.html" 
+       style="
+           display:inline-block;
+           background-color:#914d67;
+           color:white;
+           padding:14px 32px;
+           border-radius:12px;
+           text-decoration:none;
+           font-weight:bold;
+           font-size:18px;
+           box-shadow:0 4px 12px rgba(0,0,0,0.15);
+           transition:0.3s;
+       "
+       onmouseover="this.style.transform='scale(1.05)'"
+       onmouseout="this.style.transform='scale(1)'">
+        ⬅ Back Home 
+    </a>
+</div>
+  <footer>
+    © 2026 TAKWA Brand — All Rights Reserved.
+  </footer>
+
+</body>
+</html>
+

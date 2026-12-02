@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – TAKWA Brand</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f7f5f8;
+      color: #333;
+    }
+
+    header {
+      background-color:#914d67;
+      padding: 20px;
+      color: white;
+    }
+
+    nav a { transition: 0.3s; }
+    nav a:hover { opacity: 0.7; }
+
+    h2 {
+      text-align: center;
+      margin-top: 20px;
+      color: #914d67;
+      animation: fadeIn 1s ease;
+    }
+
+    .about-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      animation: fadeUp 1.2s ease;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #444;
+    }
+
+    .about-highlight {
+      color: #914d67;
+      font-weight: bold;
+    }
+
+    .mission-section {
+      margin-top: 30px;
+      padding: 20px;
+      background: #f1e8f7;
+      border-radius: 12px;
+      animation: fadeUp 1.5s ease;
+    }
+
+    .mission-section h3 {
+      color:#914d67;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background-color: #b66b85;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; align-items:center;">
+        <img src="images/Takwa1.png" style="height:60px; margin-right:10px;">
+        <span style="font-size:1.5rem; font-weight:bold;">TAKWA Brand</span>
+      </div>
+
+      <div>
+        <a href="home.html" style="margin:0 10px; color:white; text-decoration:none; font-weight:bold;">Home</a>
+        <a href="about.html" style="margin:0 10px; color:white; text-decoration:none; font-weight:bold;">About</a>
+        <a href="contact.html" style="margin:0 10px; color:white; text-decoration:none; font-weight:bold;">Contact</a>
+        <a href="vid.html" style="margin:0 10px; color:white; text-decoration:none; font-weight:bold;">Videos</a>
+      </div>
+    </nav>
+  </header>
+
+  <h2>About TAKWA Brand</h2>
+
+  <div class="about-container">
+
+    <p class="about-text">
+      <span class="about-highlight">TAKWA Brand</span> is a modern modest-fashion brand created to empower women with elegance, comfort, and confidence.  
+      We believe that modest clothing should be stylish, graceful, and accessible to every woman.
+    </p>
+
+    <p class="about-text">
+      Our collections include <span class="about-highlight">scarves</span>,  
+      <span class="about-highlight">sets</span>, and  
+      <span class="about-highlight">robes</span> designed with care, using soft textures and elegant colors inspired by modern modesty.
+    </p>
+
+    <div class="mission-section">
+      <h3>Our Mission</h3>
+      <p class="about-text">
+        We aim to offer clothing that blends tradition and modernity,  
+        allowing every woman to express her identity with confidence and beauty.
+      </p>
+
+      <p class="about-text">
+        TAKWA Brand is not just fashion — it is a lifestyle, a message, and a form of art.
+      </p>
+    </div>
+
+  </div>
+
+<div style="text-align:center; margin:40px 0;">
+    <a href="home.html" 
+       style="
+           display:inline-block;
+           background-color:#914d67;
+           color:white;
+           padding:14px 32px;
+           border-radius:12px;
+           text-decoration:none;
+           font-weight:bold;
+           font-size:18px;
+           box-shadow:0 4px 12px rgba(0,0,0,0.15);
+           transition:0.3s;
+       "
+       onmouseover="this.style.transform='scale(1.05)'"
+       onmouseout="this.style.transform='scale(1)'">
+        ⬅ Back Home 
+    </a>
+</div>
+  <footer>
+    © 2026 TAKWA Brand — All Rights Reserved.
+  </footer>
+
+</body>
+</html>

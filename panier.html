@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart - TAKWA Brand</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f5f8;
+      color: #333;
+    }
+
+    /* HEADER */
+    header {
+      background: #914d67;
+      padding: 18px 5%;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .logo img {
+      height: 55px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    /* TITLE */
+    .page-title {
+      text-align: center;
+      padding: 35px 10px;
+    }
+
+    .page-title h1 {
+      color: #914d67;
+    }
+
+    .page-title p {
+      color: #777;
+    }
+
+    /* CART */
+    .cart-container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 25px;
+    }
+
+    .cart-products, .summary {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    h2 {
+      color: #914d67;
+    }
+
+    .product {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .product img {
+      width: 90px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-info h3 {
+      color: #914d67;
+    }
+
+    .quantity button {
+      background: #f0e2e8;
+      color: #914d67;
+      border: none;
+      padding: 7px 12px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .remove-btn {
+      color: #b66b85;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .summary p {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .total {
+      border-top: 1px solid #ddd;
+      padding-top: 15px;
+      font-weight: bold;
+      color: #914d67;
+      font-size: 19px;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      background: #914d67;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .main-btn:hover {
+      background: #71384f;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 30px 10px;
+      color: #777;
+    }
+
+    .empty-cart a {
+      display: inline-block;
+      background: #914d67;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 7px;
+      margin-top: 10px;
+    }
+
+    /* ORDER FORM */
+    .checkout-form {
+      display: none;
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .checkout-form label {
+      display: block;
+      margin: 15px 0 6px;
+    }
+
+    .checkout-form input,
+    .checkout-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+    }
+
+    footer {
+      background: #b66b85;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 750px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <div class="logo">
+        <img src="images/Takwa1.png" alt="TAKWA logo">
+        TAKWA Brand
+      </div>
+
+      <div>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="vid.html">Videos</a>
+        <a href="panier.html">Panier</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- PAGE TITLE -->
+  <section class="page-title">
+    <h1>My Shopping Cart</h1>
+    <p>Review your selected products before ordering.</p>
+  </section>
+
+  <!-- CART CONTENT -->
+  <main class="cart-container" id="cartContainer">
+
+    <section class="cart-products">
+      <h2>My Products</h2>
+      <div id="cartItems"></div>
+    </section>
+
+    <section class="summary">
+      <h2>Order Summary</h2>
+
+      <p>
+        <span>Subtotal</span>
+        <span id="subtotal">0 DT</span>
+      </p>
+
+      <p class="total">
+        <span>Total</span>
+        <span id="total">0 DT</span>
+      </p>
+
+      <button class="main-btn" onclick="showCheckout()">
+        Proceed to Checkout
+      </button>
+
+      <button class="main-btn"
+        style="background:#b66b85;"
+        onclick="location.href='home.html'">
+        Continue Shopping
+      </button>
+    </section>
+
+  </main>
+
+  <!-- CHECKOUT FORM -->
+  <section class="checkout-form" id="checkoutForm">
+    <h2>Complete Your Order</h2>
+    <p>Please enter your information.</p>
+
+    <form id="orderForm">
+
+      <label>Full Name</label>
+      <input type="text" id="customerName"
+        placeholder="Your name" required>
+
+      <label>Phone Number</label>
+      <input type="tel" id="phone"
+        placeholder="Your phone number" required>
+
+      <label>Delivery Address</label>
+      <textarea id="address"
+        placeholder="Your address" required></textarea>
+
+      <button type="submit" class="main-btn">
+        Confirm My Order
+      </button>
+
+    </form>
+
+  </section>
+
+  <footer>
+    © 2026 TAKWA Brand — All Rights Reserved.
+  </footer>
+
+  <script>
+
+    // Get products from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Display products
+    function displayCart() {
+
+      const cartItems = document.getElementById("cartItems");
+
+      cartItems.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="empty-cart">
+            <h3>Your cart is empty!</h3>
+            <p>You haven't added any products yet.</p>
+            <a href="home.html">Discover Our Collection</a>
+          </div>
+        `;
+
+        updateTotal();
+        return;
+      }
+
+      cart.forEach(function(product, index) {
+
+        cartItems.innerHTML += `
+          <div class="product">
+
+            <img src="${product.image}" alt="${product.name}">
+
+            <div class="product-info">
+
+              <h3>${product.name}</h3>
+
+              <p>${product.price} DT</p>
+
+              <div class="quantity">
+                <button onclick="changeQuantity(${index}, -1)">-</button>
+
+                <span>${product.quantity}</span>
+
+                <button onclick="changeQuantity(${index}, 1)">+</button>
+              </div>
+
+              <button class="remove-btn"
+                onclick="removeProduct(${index})">
+                Remove
+              </button>
+
+            </div>
+
+          </div>
+        `;
+
+      });
+
+      updateTotal();
+    }
+
+    // Change quantity
+    function changeQuantity(index, change) {
+
+      cart[index].quantity += change;
+
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+
+      saveCart();
+    }
+
+    // Remove product
+    function removeProduct(index) {
+
+      cart.splice(index, 1);
+
+      saveCart();
+    }
+
+    // Calculate total
+    function updateTotal() {
+
+      let total = 0;
+
+      cart.forEach(function(product) {
+        total += product.price * product.quantity;
+      });
+
+      document.getElementById("subtotal").textContent =
+        total + " DT";
+
+      document.getElementById("total").textContent =
+        total + " DT";
+    }
+
+    // Save cart
+    function saveCart() {
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      displayCart();
+    }
+
+    // Show checkout form
+    function showCheckout() {
+
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      document.getElementById("checkoutForm").style.display = "block";
+
+      document.getElementById("checkoutForm").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    // Confirm order
+    document.getElementById("orderForm").addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      let name = document.getElementById("customerName").value;
+
+      alert("Thank you " + name + "! Your order has been recorded.");
+
+      localStorage.removeItem("cart");
+
+      cart = [];
+
+      displayCart();
+
+      document.getElementById("orderForm").reset();
+
+      document.getElementById("checkoutForm").style.display = "none";
+
+    });
+
+    // Display cart when page opens
+    displayCart();
+
+  </script>
+
+</body>
+</html>
+

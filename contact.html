@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – TAKWA Brand</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f7f5f8;
+      color: #333;
+    }
+
+    header {
+      background-color:#914d67;
+      padding: 20px;
+      color: white;
+    }
+
+    nav a { transition: 0.3s; }
+    nav a:hover { opacity: 0.7; }
+
+    h2 {
+      text-align: center;
+      margin-top: 20px;
+      color: #914d67;
+      animation: fadeIn 1s ease;
+    }
+
+    .info-box {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      animation: fadeUp 1.2s ease;
+    }
+
+    .info-box h3 {
+      color: #914d67;
+      margin-bottom: 15px;
+    }
+
+    .info-item {
+      margin: 12px 0;
+      font-size: 17px;
+    }
+
+   
+    .whatsapp {
+      display: block;
+      margin-top: 20px;
+      background: #25d366;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .whatsapp:hover {
+      background: #1faf54;
+    }
+
+    footer {
+      background-color: #b66b85;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; align-items:center;">
+        <img src="images/Takwa1.png" style="height:60px; margin-right:10px;">
+        <span style="font-size:1.5rem; font-weight:bold;">TAKWA Brand</span>
+      </div>
+
+      <div>
+        <a href="home.html" style="margin:0 10px; color:white; text-decoration:none; font-weight:bold;">Home</a>
+        <a href="contact.html" style="margin:0 10px; color:white; text-decoration:none; font-weight:bold;">Contact</a>
+        <a href="about.html" style="margin:0 10px; color:white; text-decoration:none; font-weight:bold;">About</a>
+        <a href="vid.html" style="margin:0 10px; color:white; text-decoration:none; font-weight:bold;">Videos</a>
+     </div>
+    </nav>
+  </header>
+
+  <h2>Contact Us</h2>
+
+    <div class="info-box">
+      <h3>Our Information</h3>
+
+      <p class="info-item">📞 Phone: +216 93554800</p>
+      <p class="info-item">📧 Email: takwabrand@gmail.com</p>
+      <p class="info-item">📍 Location: Tunisia</p>
+
+      <a class="whatsapp" href="https://wa.me/21693554800" target="_blank">
+        💬 Contact us on WhatsApp
+      </a>
+    </div>
+
+<div style="text-align:center; margin:40px 0;">
+    <a href="home.html" 
+       style="
+           display:inline-block;
+           background-color:#914d67;
+           color:white;
+           padding:14px 32px;
+           border-radius:12px;
+           text-decoration:none;
+           font-weight:bold;
+           font-size:18px;
+           box-shadow:0 4px 12px rgba(0,0,0,0.15);
+           transition:0.3s;
+       "
+       onmouseover="this.style.transform='scale(1.05)'"
+       onmouseout="this.style.transform='scale(1)'">
+        ⬅ Back Home 
+    </a>
+</div>
+  <footer>
+    © 2026 TAKWA Brand — All Rights Reserved.
+  </footer>
+
+</body>
+</html>
